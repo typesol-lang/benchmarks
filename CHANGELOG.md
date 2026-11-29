@@ -6,6 +6,14 @@ lists changes to the benchmarks themselves: programs, scenarios, methodology and
 
 ## Unreleased
 
+- Fixed: the official examples' `toolchain` recorded this repository's crate versions (Pinocchio 0.10.2, anchor-lang
+  1.0.2, solana-program 5.1.0: those of the `run.ts` programs) instead of the versions the official programs are built
+  with. `official.ts` now reads them from program-examples' own lock files: Pinocchio 0.11.2, anchor-lang 1.2.1,
+  solana-program 4.0.0 (cross-program-invocation: 4.1.0). `results.json` and `results/0.50.0.json` are corrected; no
+  measured number changed. The earlier `results/<version>.json` files are kept as committed and carry the old
+  `official.toolchain` crate versions; their official programs were built from the same program-examples commit, with
+  these versions.
+
 - Measured with `@typesol/cli` 0.50.0: `results.json` and `results/0.50.0.json`. Only the escrows moved, both down
   (whole-value copies now use the memory syscalls): `escrow` take 4,019 → 3,945 CU and refund 2,696 → 2,622 CU (binary
   still 21.5 KB); the official escrow `take_offer` 7,054 → 7,000 CU, `refund_offer` 4,271 → 4,217 CU, binary

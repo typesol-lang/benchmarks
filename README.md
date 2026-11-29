@@ -50,7 +50,8 @@ in mint B, releases the vault to the taker and closes the vault and the offer; `
 The native and Pinocchio versions build the SPL Token instructions by hand, and the Pinocchio one reads account data
 without borrow tracking (`borrow_unchecked`), as hand-tuned Pinocchio programs do. TypeSOL and Anchor also refuse the
 same account in two writable slots (Anchor error 2040); the native and Pinocchio versions leave that to the token
-program.
+program. The native and Pinocchio programs build with this repository's `Cargo.lock` (Pinocchio 0.10.2, solana-program
+5.1.0), the Anchor twins with theirs (anchor-lang 1.0.2): the versions `toolchain` records.
 
 
 ## The official examples
@@ -70,10 +71,12 @@ from the ports' `test/programs/mpl_token_metadata.so`.
 
 How the official variants are built (`official/build.sh`): each the way the example's CI builds it, with
 `cargo-build-sbf` (Agave platform-tools v1.52). Native and Pinocchio programs build in the repository's root workspace
-with its `Cargo.lock` (its release profile has no LTO, so these binaries are larger than the hand-tuned ones in
-`programs/`); the native cross-program-invocation programs have their own workspace. The Anchor programs build in their
-`anchor/` workspaces, which ship no `Cargo.lock`: `anchor-lang = "1.0.2"` resolves to 1.2.1, as it does in the
-repository's CI. Nothing in the programs is changed; the build only adds those lock files.
+with its `Cargo.lock`: Pinocchio 0.11.2 and solana-program 4.0.0 (its release profile has no LTO, so these binaries are
+larger than the hand-tuned ones in `programs/`); the native cross-program-invocation programs have their own workspace
+(solana-program 4.1.0). The Anchor programs build in their `anchor/` workspaces, which ship no `Cargo.lock`:
+`anchor-lang = "1.0.2"` resolves to 1.2.1, as it does in the repository's CI. Nothing in the programs is changed; the
+build only adds those lock files. `official.toolchain` in results.json records these versions, read from those lock
+files (not from this repository's `Cargo.lock`, which pins the `run.ts` programs).
 
 How they are compared: each implementation runs at the Anchor program's declared address in its own LiteSVM, with the
 same deterministic wallets, and gets the instructions in its own encoding (the native and Pinocchio versions have their
@@ -148,8 +151,11 @@ layouts and is kept for reference; its numbers are in `layout/results.json`, not
 | `official` (`source`, `toolchain`, `generated`, `programs`) | `official.ts` | the same for each official example, plus `notes`, the hostile `probes` and the error each refusal returned (`probeErrors`) |
 
 `toolchain` names the TypeSOL compiler (`@typesol/cli@<version>`, or a checkout) and how it compiled
-(`typesolBuild`: clang, SBPF version, runtime header hash), the Anchor, Pinocchio and solana-program crate versions,
-`cargo-build-sbf` with its platform-tools, and Node.
+(`typesolBuild`: clang, SBPF version, runtime header hash), the Anchor, Pinocchio and solana-program crate versions
+the suite's Rust programs were built with, `cargo-build-sbf` with its platform-tools, and Node. Each suite records its
+own: the top-level `toolchain` this repository's `Cargo.lock` and the Anchor twins' (`run.ts`), `official.toolchain`
+the lock files of program-examples (a crate whose version differs between examples is
+written `4.0.0 (cross-program-invocation: 4.1.0)`).
 
 `results/<version>.json` keeps the results of every released compiler (a copy of `results.json` as committed for that
 `@typesol/cli` version; `node scripts/archive.ts` writes it, CI checks it), so the numbers can be compared across

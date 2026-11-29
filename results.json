@@ -98,10 +98,10 @@
         "profile": false,
         "runtimeSha256": "d75db72662eefc64f835c8618a2d701f28ab1b09c7445e88ad215eda0baf24c0"
       },
-      "anchorLang": "1.0.2",
-      "pinocchio": "0.10.2",
+      "anchorLang": "1.2.1",
+      "pinocchio": "0.11.2",
       "tokenMetadataSha256": "31f0a627dba051a938de650464e55cc5397a4be0fd496929c1f9cf02fe5e9011",
-      "solanaProgram": "5.1.0",
+      "solanaProgram": "4.0.0 (cross-program-invocation: 4.1.0)",
       "cargoBuildSbf": "solana-cargo-build-sbf 3.1.10, platform-tools v1.52, rustc 1.89.0",
       "node": "v25.9.0"
     },

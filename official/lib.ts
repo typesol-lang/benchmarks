@@ -24,7 +24,8 @@ import { FailedTransactionMetadata, type LiteSVM, type TransactionMetadata } fro
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { TYPESOL } from "../typesol.ts";
+import { fileURLToPath } from "node:url";
+import { type Crates, TYPESOL, crate } from "../typesol.ts";
 
 // The ports' sources come from the TypeSOL sources (typesol.ts), or TYPESOL_PORTS; they mirror the upstream paths
 // (basics/counter.ts, …).
@@ -34,6 +35,41 @@ export const PORTS = path.resolve(
     [path.join(TYPESOL, "showcase/program-examples"), path.join(TYPESOL, "test/ports")].find((d) => existsSync(d)) ??
     path.join(TYPESOL, "test/ports"),
 );
+/** The pinned solana-developers/program-examples commit official/build.sh builds. */
+export const SOURCE = "solana-developers/program-examples@de09019 (MIT)";
+/** Where official/build.sh clones it (PROGRAM_EXAMPLES there; the same default). */
+export const PROGRAM_EXAMPLES = path.resolve(process.env.PROGRAM_EXAMPLES ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "program-examples"));
+
+/**
+ * The crate versions the official Anchor, native and Pinocchio programs were built with, from the lock files
+ * official/build.sh builds them with (not this repository's Cargo.lock, which pins the run.ts programs): the native and
+ * Pinocchio programs in the repository's root workspace (its Cargo.lock), or in the example's own workspace
+ * (`<example>/native/Cargo.lock`, cross-program-invocation); the Anchor programs in `<example>/anchor/` (the
+ * Cargo.lock the build resolves there). One version, or the version most examples use followed by the exceptions:
+ * `4.0.0 (cross-program-invocation: 4.1.0)`.
+ */
+export function officialCrates(sources: string[]): Crates {
+  const root = path.join(PROGRAM_EXAMPLES, "Cargo.lock");
+  const own = (src: string, variant: string) => {
+    const lock = path.join(PROGRAM_EXAMPLES, src, variant, "Cargo.lock");
+    return existsSync(lock) ? lock : null;
+  };
+  const summary = (pairs: [string, string | null][]): string | null => {
+    const known = pairs.filter((p): p is [string, string] => p[1] !== null);
+    if (!known.length) return null;
+    const counts = new Map<string, number>();
+    for (const [, v] of known) counts.set(v, (counts.get(v) ?? 0) + 1);
+    const main = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+    const others = known.filter(([, v]) => v !== main).map(([n, v]) => `${path.basename(n)}: ${v}`);
+    return others.length ? `${main} (${others.join(", ")})` : main;
+  };
+  return {
+    anchorLang: summary(sources.map((s) => [s, crate(path.join(PROGRAM_EXAMPLES, s, "anchor", "Cargo.lock"), "anchor-lang")])),
+    pinocchio: summary(sources.map((s) => [s, crate(own(s, "pinocchio") ?? root, "pinocchio")])),
+    solanaProgram: summary(sources.map((s) => [s, crate(own(s, "native") ?? root, "solana-program")])),
+  };
+}
+
 /** Metaplex Token Metadata, as the ports' tests load it (from test/programs). */
 export const METADATA_SO = path.join(TYPESOL, "test/programs/mpl_token_metadata.so");
 

@@ -38,7 +38,8 @@ export const COMPILER = FROM_CHECKOUT
   ? `checkout ${version(path.join(TYPESOL, "package.json"))}+ (TYPESOL_REPO)`
   : `@typesol/cli@${version(createRequire(import.meta.url).resolve("@typesol/cli/package.json"))}`;
 
-const crate = (lock: string, name: string): string | null => {
+/** The version of crate `name` in a Cargo.lock (null when the file or the crate is missing). */
+export const crate = (lock: string, name: string): string | null => {
   try {
     return readFileSync(lock, "utf8").match(new RegExp(`name = "${name}"\\nversion = "([^"]+)"`))?.[1] ?? null;
   } catch {
@@ -59,8 +60,19 @@ const sha256 = (file: string): string | null => {
     return null;
   }
 };
-/** What the numbers were measured with, recorded next to them. */
-export function toolchain() {
+/** The crate versions a suite's Rust programs were built with, where they are not this repository's (official.ts). */
+export interface Crates {
+  anchorLang?: string | null;
+  pinocchio?: string | null;
+  solanaProgram?: string | null;
+}
+/**
+ * What the numbers were measured with, recorded next to them. The crate versions default to the programs run.ts
+ * measures: the Anchor twins' Cargo.lock, and this repository's (native and Pinocchio programs in programs/). A suite
+ * whose Rust programs are built elsewhere passes the versions they were built with (official.ts: the lock files of
+ * program-examples).
+ */
+export function toolchain(crates: Crates = {}) {
   return {
     typesol: COMPILER,
     // The commit of the TypeSOL sources (the tag's commit for a released version).
@@ -70,11 +82,14 @@ export function toolchain() {
     get typesolBuild() {
       return compiled;
     },
-    anchorLang: crate(path.join(twinsOf(TYPESOL), "Cargo.lock"), "anchor-lang") ?? crate(path.join(twinsOf(path.join(HERE, "vendor/typesol")), "Cargo.lock"), "anchor-lang"),
-    pinocchio: crate(path.join(HERE, "Cargo.lock"), "pinocchio"),
+    anchorLang:
+      "anchorLang" in crates
+        ? crates.anchorLang
+        : (crate(path.join(twinsOf(TYPESOL), "Cargo.lock"), "anchor-lang") ?? crate(path.join(twinsOf(path.join(HERE, "vendor/typesol")), "Cargo.lock"), "anchor-lang")),
+    pinocchio: "pinocchio" in crates ? crates.pinocchio : crate(path.join(HERE, "Cargo.lock"), "pinocchio"),
     // Metaplex Token Metadata, which the token ports call (scripts/setup.sh dumps it from mainnet-beta).
     tokenMetadataSha256: sha256(path.join(TYPESOL, "test/programs/mpl_token_metadata.so")),
-    solanaProgram: crate(path.join(HERE, "Cargo.lock"), "solana-program"),
+    solanaProgram: "solanaProgram" in crates ? crates.solanaProgram : crate(path.join(HERE, "Cargo.lock"), "solana-program"),
     cargoBuildSbf: firstLines("cargo-build-sbf --version"),
     node: process.version,
   };
