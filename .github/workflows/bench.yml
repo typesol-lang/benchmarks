@@ -49,7 +49,8 @@ jobs:
       - run: node run.ts
       - name: Official examples
         if: ${{ inputs.official }}
-        run: bash official/build.sh && node official.ts
+        # like-for-like.ts fails unless each like-for-like program behaves exactly as the official Pinocchio binary.
+        run: bash official/build.sh && node official.ts && node like-for-like.ts
       # Fails when any number differs from the committed results.json; the differences are in the job summary.
       - name: Compare with results.json
         run: node scripts/compare.ts "$RUNNER_TEMP/baseline.json" results.json ${{ inputs.official && '--official' || '' }}

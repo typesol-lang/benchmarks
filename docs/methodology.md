@@ -27,9 +27,28 @@ What a number in `results.json` means, and what it does not.
   reads account data without borrow tracking), and all four make the same checks.
 - The official native and Pinocchio programs are teaching code: many skip checks Anchor and TypeSOL make (account owner
   and type, PDA re-derivation, signer checks), take bumps from the client, or log addresses. Their numbers include
-  that, and each program's `notes` says what was observed.
+  that, and each program's `notes` says what was observed. The like-for-like set (below) measures TypeSOL with the
+  Pinocchio programs' own checks.
 - Several TypeSOL ports of the official examples are PARTIAL (see the TypeSOL repository's `test/ports/README.md`);
   where that costs compute units it is said in `notes`.
+
+## The like-for-like set
+
+`like-for-like.ts` (results.json `likeForLike`) compares the official Pinocchio programs with TypeSOL programs that
+make exactly their checks and effects (`official/like-for-like/`), for the examples where the port of the Anchor
+version uses more compute units than Pinocchio. It measures the compiler's overhead on the same reduced behaviour; it
+is not a recommendation, and a program with fewer checks is less safe. Its numbers are never mixed into the `official`
+rows.
+
+- **Same behaviour, checked per transaction.** The scenario of the example (with the Pinocchio encoding), every
+  refusal the Pinocchio source implements and a few accepted edge calls run in both; after each transaction the
+  outcome, the error, the log lines of a successful transaction and every account it names (lamports, owner, data)
+  must be identical, or the example is not reported. The only allowed difference is listed in
+  `checked.errorsDiffer`: more than 32 accounts fail in both, with different errors.
+- **The same binaries.** The Pinocchio programs are the official builds (`official/build.sh`); their compute units
+  must equal those in `official` (a difference is printed).
+- **Own share.** `ownCu` is each measured transaction less the compute units its CPIs report (BPF programs called one
+  level down). The System program is a builtin that reports none, so its cost stays in both programs' own share.
 
 ## Programs the benchmarks call
 

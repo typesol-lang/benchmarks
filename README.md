@@ -24,6 +24,7 @@ bash scripts/setup.sh        # TypeSOL sources at the tag of the pinned @typesol
 node run.ts                  # counter, vault, escrow → results.json
 bash official/build.sh       # clones program-examples@de09019 and builds every variant unmodified (slow)
 node official.ts             # the official examples → results.json (`official`)
+node like-for-like.ts        # TypeSOL programs with the official Pinocchio programs' checks → results.json (`likeForLike`)
 ```
 
 To measure unreleased TypeSOL work, point both scripts at a checkout whose `dist/` is built (its examples, ports and
@@ -128,6 +129,77 @@ Caveats:
 
 `run.ts` keeps the `official` key when it rewrites results.json.
 
+## Like-for-like: TypeSOL with the Pinocchio programs' checks
+
+The ports in the table above keep the checks of the Anchor programs they port: account owners and types, the PDA
+re-derived from a stored bump, the canonical bump searched on chain, Anchor's log lines. Many official Pinocchio
+programs make far fewer (a bump taken from the client, no owner or discriminator check), so where a port uses more
+compute units than Pinocchio, part of the difference, often most of it, is work the Pinocchio program does not do.
+
+`like-for-like.ts` measures the compiler on the same reduced behaviour. For every official example where the port uses
+more compute units than Pinocchio, `official/like-for-like/<example>.ts` is a TypeSOL program written as the Pinocchio
+program, read line by line: the same instruction data and accounts by position, the same CPIs and log lines, the same
+account bytes, the same failures, and no other check. These are not ports to use and not a recommendation: a program
+with fewer checks is less safe. The rows above stay as they are; these are a separate comparison.
+
+```sh
+node like-for-like.ts                          # needs official/build.sh's binaries; merges `likeForLike` into results.json
+LIKE_FOR_LIKE_DRY_RUN=1 node like-for-like.ts favorites   # some examples, results.json untouched
+```
+
+Each program runs against the official Pinocchio binary, each in its own LiteSVM at the same address with the same
+wallets: the example's scenario with the Pinocchio encoding, then the calls the Pinocchio program refuses
+(`official/like-for-like/rejections.ts`: wrong account counts, missing or short data, wrong or invalid bumps, accounts
+that did not sign, are read-only or belong to another program, overflows, existing accounts) and a few edge calls it
+accepts. After every transaction both must agree on success or failure, the error, the log lines of a successful
+transaction, and the lamports, owner and data of every account the transaction names, byte for byte; otherwise the
+example is not reported. One difference is allowed and recorded (`checked.errorsDiffer`): an instruction with more
+than 32 accounts fails in both, with NotEnoughAccountKeys in Pinocchio and 5113 in TypeSOL, which refuses more accounts
+than its `MAX_ACCOUNTS` (32 by default) before the program runs.
+
+Mean compute units per call, measured with the compiler of the rows above:
+
+| Program | Instruction | TypeSOL port (Anchor's checks) | Pinocchio | TypeSOL like-for-like |
+| --- | --- | ---: | ---: | ---: |
+| account-data | create_address_info (tx) | 2,153 | 1,418 | 1,570 |
+| close-account | create_user | 2,450 | 1,408 | 1,546 |
+| close-account | close_user | 712 | 3,659 | 1,060 |
+| favorites | set_favorites (create) | 6,514 | 3,021 | 1,956 |
+| pda-rent-payer | init_rent_vault | 1,929 | 2,968 | 1,862 |
+| pda-rent-payer | create_new_account | 2,124 | 1,780 | 606 |
+| program-derived-addresses | create_page_visits | 2,155 | 1,409 | 1,542 |
+| program-derived-addresses | increment_page_visits | 481 | 47 | 75 |
+| transfer-sol | transfer_sol_with_cpi | 1,269 | 1,233 | 1,299 |
+| transfer-sol | transfer_sol_with_program | 104 | 67 | 78 |
+| create-token | create_token_mint | 41,110 | 39,076 | 39,102 |
+| transfer-tokens | mint_token | 6,489 | 13,179 | 13,534 |
+| transfer-tokens | transfer_tokens | 8,390 | 7,259 | 7,619 |
+| transfer-tokens | transfer_tokens (new account) | 24,715 | 18,447 | 18,807 |
+
+Binary sizes (KB), port / Pinocchio / like-for-like: account-data 11.1 / 12.7 / 6.8, close-account 14.4 / 15.0 / 8.4,
+favorites 23.3 / 23.6 / 7.8, pda-rent-payer 8.8 / 15.8 / 8.2, program-derived-addresses 10.6 / 12.9 / 7.2, transfer-sol
+4.7 / 12.5 / 3.8, create-token 15.9 / 17.1 / 12.4, transfer-tokens 28.9 / 13.9 / 14.9.
+
+With the same checks TypeSOL uses fewer compute units than Pinocchio on 4 of these 14 instructions and more on 10:
+
+- Fewer where the Pinocchio program checks a PDA with the runtime's syscalls (`sol_create_program_address`,
+  `sol_try_find_program_address`, 1,500 compute units each) and TypeSOL computes the same address with sha256 and a
+  curve check: close_user, set_favorites, both pda-rent-payer instructions.
+- More by 11 to 360 compute units elsewhere. The difference is in the program's own code, not in the programs it
+  calls (`ownCu`: the measured units less those of the programs called, which are the same calls in both): TypeSOL's
+  entrypoint, which reads every account into a record, and its CPIs built at run time (`invokeInstruction`, which
+  copies the account metas to the heap and makes an account record for each account handed over), where Pinocchio
+  builds each CPI on the stack. The token instructions make two CPIs each and show the largest difference. The typed
+  CPIs the ports use cost less (transfer_sol_with_cpi: port 1,269, like-for-like 1,299) but check the called program's
+  account, which the Pinocchio programs do not.
+- mint_token is higher than the port in both Pinocchio and like-for-like: the Pinocchio program calls the associated
+  token account program's CreateIdempotent on every mint, the port only when the account is missing.
+
+Not covered: cross-program-invocation. Its Pinocchio lever checks that the instruction's name bytes are UTF-8 and logs
+them inside a sentence; TypeSOL cannot turn bytes read at run time into log text, so the same log line cannot be
+written. The favorites program ports only the compared instruction: Pinocchio's get_pda logs the account's strings
+for the same reason, and the like-for-like program refuses it.
+
 ## On mainnet
 
 `mainnet-escrow.ts` runs the official escrow against all four implementations deployed on mainnet-beta: the same
@@ -149,13 +221,14 @@ layouts and is kept for reference; its numbers are in `layout/results.json`, not
 | --- | --- | --- |
 | `generated`, `rounds`, `toolchain`, `programs` | `run.ts` | mean compute units per instruction and binary sizes (KB) per implementation |
 | `official` (`source`, `toolchain`, `generated`, `programs`) | `official.ts` | the same for each official example, plus `notes`, the hostile `probes` and the error each refusal returned (`probeErrors`) |
+| `likeForLike` (`source`, `toolchain`, `generated`, `notCovered`, `programs`) | `like-for-like.ts` | for each covered example: compute units of the port (from `official`), Pinocchio and the like-for-like program (`cu`), the programs' own share (`ownCu`), binary sizes, and what was checked (`checked`) |
 
 `toolchain` names the TypeSOL compiler (`@typesol/cli@<version>`, or a checkout) and how it compiled
 (`typesolBuild`: clang, SBPF version, runtime header hash), the Anchor, Pinocchio and solana-program crate versions
 the suite's Rust programs were built with, `cargo-build-sbf` with its platform-tools, and Node. Each suite records its
 own: the top-level `toolchain` this repository's `Cargo.lock` and the Anchor twins' (`run.ts`), `official.toolchain`
-the lock files of program-examples (a crate whose version differs between examples is
-written `4.0.0 (cross-program-invocation: 4.1.0)`).
+and `likeForLike.toolchain` the lock files of program-examples (a crate whose version differs between examples is
+written `4.0.0 (cross-program-invocation: 4.1.0)`; `null` where the suite builds no program with it).
 
 `results/<version>.json` keeps the results of every released compiler (a copy of `results.json` as committed for that
 `@typesol/cli` version; `node scripts/archive.ts` writes it, CI checks it), so the numbers can be compared across

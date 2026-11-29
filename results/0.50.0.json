@@ -692,5 +692,497 @@
     "solanaProgram": "5.1.0",
     "cargoBuildSbf": "solana-cargo-build-sbf 3.1.10, platform-tools v1.52, rustc 1.89.0",
     "node": "v25.9.0"
+  },
+  "likeForLike": {
+    "source": "solana-developers/program-examples@de09019 (MIT)",
+    "toolchain": {
+      "typesol": "@typesol/cli@0.50.0",
+      "typesolCommit": "4299c2d687dd1a1701aa3b9f74fd6fb5b40805a3",
+      "typesolBuild": {
+        "clang": "clang version 20.1.7-rust-dev (https://github.com/anza-xyz/llvm-project.git 78496716176191b2dfb728e5e38501812e7467db)",
+        "sbpf": "v0",
+        "profile": false,
+        "runtimeSha256": "d75db72662eefc64f835c8618a2d701f28ab1b09c7445e88ad215eda0baf24c0"
+      },
+      "anchorLang": null,
+      "pinocchio": "0.11.2",
+      "tokenMetadataSha256": "31f0a627dba051a938de650464e55cc5397a4be0fd496929c1f9cf02fe5e9011",
+      "solanaProgram": null,
+      "cargoBuildSbf": "solana-cargo-build-sbf 3.1.10, platform-tools v1.52, rustc 1.89.0",
+      "node": "v25.9.0"
+    },
+    "generated": "2026-11-29T07:54:54.188Z",
+    "notCovered": {
+      "cross-program-invocation": "The Pinocchio lever's switch_power checks that the instruction's name bytes are UTF-8 and logs them inside a sentence (`{name} is pulling the power switch!`); TypeSOL cannot turn run-time bytes into log text, so the same log line cannot be written."
+    },
+    "programs": {
+      "account-data": {
+        "source": "basics/account-data",
+        "cu": {
+          "create_address_info (tx)": {
+            "typesolPort": 2153,
+            "pinocchio": 1418,
+            "typesolLikeForLike": 1570
+          }
+        },
+        "ownCu": {
+          "create_address_info (tx)": {
+            "pinocchio": 1418,
+            "typesolLikeForLike": 1570
+          }
+        },
+        "binaryKb": {
+          "typesolPort": 11.1,
+          "pinocchio": 12.7,
+          "typesolLikeForLike": 6.8
+        },
+        "checked": {
+          "transactions": 32,
+          "failing": 11,
+          "rejections": {
+            "no instruction data": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "unknown tag 1": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "two accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "four accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "more than 32 accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "a payer that did not sign": "TransactionErrorInstructionError { index: 0, error: InvalidAccountOwner }",
+            "an address-info account holding lamports": "TransactionErrorInstructionError { index: 0, error: InvalidAccountData }",
+            "another account in the system program's slot": "TransactionErrorInstructionError { index: 0, error: InvalidAccountData }",
+            "a 50-byte record": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "a 52-byte record": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "an address-info account that did not sign": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }"
+          },
+          "accepted": [
+            "any 51 bytes"
+          ],
+          "errorsDiffer": {
+            "more than 32 accounts": {
+              "why": "TypeSOL refuses an instruction with more than 32 accounts (its default MAX_ACCOUNTS) with 5113 before the program runs; Pinocchio's slice pattern refuses it with NotEnoughAccountKeys.",
+              "likeForLike": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 5113 } }"
+            }
+          }
+        }
+      },
+      "close-account": {
+        "source": "basics/close-account",
+        "cu": {
+          "create_user": {
+            "typesolPort": 2450,
+            "pinocchio": 1408,
+            "typesolLikeForLike": 1546
+          },
+          "close_user": {
+            "typesolPort": 712,
+            "pinocchio": 3659,
+            "typesolLikeForLike": 1060
+          }
+        },
+        "ownCu": {
+          "create_user": {
+            "pinocchio": 1408,
+            "typesolLikeForLike": 1546
+          },
+          "close_user": {
+            "pinocchio": 3659,
+            "typesolLikeForLike": 1060
+          }
+        },
+        "binaryKb": {
+          "typesolPort": 14.4,
+          "pinocchio": 15,
+          "typesolLikeForLike": 8.4
+        },
+        "checked": {
+          "transactions": 62,
+          "failing": 16,
+          "rejections": {
+            "no instruction data": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "unknown tag 2": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "create with two accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "more than 32 accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "create without the bump byte": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "create with a wrong bump": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }",
+            "create with a 15-byte name": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "create with a 17-byte name": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "close an account that does not exist": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "create an existing account": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 0 } }",
+            "close with two accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "close signed by nobody (payer not a signer)": "TransactionErrorInstructionError { index: 0, error: MissingRequiredSignature }",
+            "close another user's account": "TransactionErrorInstructionError { index: 0, error: IncorrectProgramId }",
+            "create again (the closed account keeps the rent of an empty account)": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 0 } }",
+            "close again, assigning the System account to the token program": "TransactionErrorInstructionError { index: 0, error: ModifiedProgramId }"
+          },
+          "accepted": [
+            "create",
+            "close",
+            "close again (already closed: nothing moves)",
+            "create another user's account",
+            "close it, assigning it to the token program"
+          ],
+          "errorsDiffer": {
+            "more than 32 accounts": {
+              "why": "TypeSOL refuses an instruction with more than 32 accounts (its default MAX_ACCOUNTS) with 5113 before the program runs; Pinocchio's slice pattern refuses it with NotEnoughAccountKeys.",
+              "likeForLike": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 5113 } }"
+            }
+          }
+        }
+      },
+      "favorites": {
+        "source": "basics/favorites",
+        "cu": {
+          "set_favorites (create)": {
+            "typesolPort": 6514,
+            "pinocchio": 3021,
+            "typesolLikeForLike": 1956
+          }
+        },
+        "ownCu": {
+          "set_favorites (create)": {
+            "pinocchio": 3021,
+            "typesolLikeForLike": 1956
+          }
+        },
+        "notes": "Only create_pda (instruction 1, the compared set_favorites) is ported: get_pda (instruction 2) logs the account's strings, which TypeSOL cannot turn into log text, and this program refuses it with InvalidInstructionData.",
+        "binaryKb": {
+          "typesolPort": 23.3,
+          "pinocchio": 23.6,
+          "typesolLikeForLike": 7.8
+        },
+        "checked": {
+          "transactions": 35,
+          "failing": 14,
+          "rejections": {
+            "no instruction data": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "unknown tag 3": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "two accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "more than 32 accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "without the bump byte": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "a bump that gives another address": "TransactionErrorInstructionError { index: 0, error: InvalidSeeds }",
+            "a bump that gives no program address": "TransactionErrorInstructionError { index: 0, error: InvalidSeeds }",
+            "a 79-byte record": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "an 81-byte record": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "a user that did not sign": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }",
+            "a PDA that already holds lamports": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 0 } }",
+            "a PDA that already holds data": "TransactionErrorInstructionError { index: 0, error: AccountAlreadyInitialized }"
+          },
+          "accepted": [
+            "create"
+          ],
+          "errorsDiffer": {
+            "more than 32 accounts": {
+              "why": "TypeSOL refuses an instruction with more than 32 accounts (its default MAX_ACCOUNTS) with 5113 before the program runs; Pinocchio's slice pattern refuses it with NotEnoughAccountKeys.",
+              "likeForLike": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 5113 } }"
+            }
+          }
+        }
+      },
+      "pda-rent-payer": {
+        "source": "basics/pda-rent-payer",
+        "cu": {
+          "init_rent_vault": {
+            "typesolPort": 1929,
+            "pinocchio": 2968,
+            "typesolLikeForLike": 1862
+          },
+          "create_new_account": {
+            "typesolPort": 2124,
+            "pinocchio": 1780,
+            "typesolLikeForLike": 606
+          }
+        },
+        "ownCu": {
+          "init_rent_vault": {
+            "pinocchio": 2968,
+            "typesolLikeForLike": 1862
+          },
+          "create_new_account": {
+            "pinocchio": 1780,
+            "typesolLikeForLike": 606
+          }
+        },
+        "binaryKb": {
+          "typesolPort": 8.8,
+          "pinocchio": 15.8,
+          "typesolLikeForLike": 8.2
+        },
+        "checked": {
+          "transactions": 42,
+          "failing": 17,
+          "rejections": {
+            "no instruction data": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "unknown tag 2": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "init with two accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "more than 32 accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "init without the bump byte": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "init with a bump that gives another address": "TransactionErrorInstructionError { index: 0, error: InvalidSeeds }",
+            "init with a bump that gives no program address": "TransactionErrorInstructionError { index: 0, error: InvalidSeeds }",
+            "init with a short amount": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "init with an amount that overflows": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "init an existing vault": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 0 } }",
+            "pay with two accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "pay without the bump byte": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "pay with a bump that gives another address": "TransactionErrorInstructionError { index: 0, error: InvalidSeeds }",
+            "pay with a bump that gives no program address": "TransactionErrorInstructionError { index: 0, error: InvalidSeeds }",
+            "pay into a read-only account": "TransactionErrorInstructionError { index: 0, error: ReadonlyLamportChange }",
+            "pay from a read-only vault": "TransactionErrorInstructionError { index: 0, error: ReadonlyLamportChange }",
+            "pay from a vault below the rent": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }"
+          },
+          "accepted": [
+            "pay into an account that already exists",
+            "pay the vault into itself",
+            "pay with extra data bytes"
+          ],
+          "errorsDiffer": {
+            "more than 32 accounts": {
+              "why": "TypeSOL refuses an instruction with more than 32 accounts (its default MAX_ACCOUNTS) with 5113 before the program runs; Pinocchio's slice pattern refuses it with NotEnoughAccountKeys.",
+              "likeForLike": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 5113 } }"
+            }
+          }
+        }
+      },
+      "program-derived-addresses": {
+        "source": "basics/program-derived-addresses",
+        "cu": {
+          "create_page_visits": {
+            "typesolPort": 2155,
+            "pinocchio": 1409,
+            "typesolLikeForLike": 1542
+          },
+          "increment_page_visits": {
+            "typesolPort": 481,
+            "pinocchio": 47,
+            "typesolLikeForLike": 75
+          }
+        },
+        "ownCu": {
+          "create_page_visits": {
+            "pinocchio": 1409,
+            "typesolLikeForLike": 1542
+          },
+          "increment_page_visits": {
+            "pinocchio": 47,
+            "typesolLikeForLike": 75
+          }
+        },
+        "binaryKb": {
+          "typesolPort": 10.6,
+          "pinocchio": 12.9,
+          "typesolLikeForLike": 7.2
+        },
+        "checked": {
+          "transactions": 62,
+          "failing": 17,
+          "rejections": {
+            "no instruction data": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "unknown tag 2": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "create with three accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "create with five accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "more than 32 accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "create without the bump byte": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "create with a wrong bump": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "create for another user's PDA": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "create with another account in the system program's slot": "TransactionErrorInstructionError { index: 0, error: MissingAccount }",
+            "create an existing account": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 0 } }",
+            "increment with no account": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "increment with two accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "increment a read-only account": "TransactionErrorInstructionError { index: 0, error: ReadonlyDataModified }",
+            "increment an account of another program": "TransactionErrorInstructionError { index: 0, error: ExternalAccountDataModified }",
+            "increment an account shorter than 4 bytes": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "increment past u32::MAX": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }"
+          },
+          "accepted": [
+            "create (extra data bytes ignored)",
+            "increment any account of the program (no address or size check)",
+            "increment with extra data bytes"
+          ],
+          "errorsDiffer": {
+            "more than 32 accounts": {
+              "why": "TypeSOL refuses an instruction with more than 32 accounts (its default MAX_ACCOUNTS) with 5113 before the program runs; Pinocchio's slice pattern refuses it with NotEnoughAccountKeys.",
+              "likeForLike": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 5113 } }"
+            }
+          }
+        }
+      },
+      "transfer-sol": {
+        "source": "basics/transfer-sol",
+        "cu": {
+          "transfer_sol_with_cpi": {
+            "typesolPort": 1269,
+            "pinocchio": 1233,
+            "typesolLikeForLike": 1299
+          },
+          "transfer_sol_with_program": {
+            "typesolPort": 104,
+            "pinocchio": 67,
+            "typesolLikeForLike": 78
+          }
+        },
+        "ownCu": {
+          "transfer_sol_with_cpi": {
+            "pinocchio": 1233,
+            "typesolLikeForLike": 1299
+          },
+          "transfer_sol_with_program": {
+            "pinocchio": 67,
+            "typesolLikeForLike": 78
+          }
+        },
+        "binaryKb": {
+          "typesolPort": 4.7,
+          "pinocchio": 12.5,
+          "typesolLikeForLike": 3.8
+        },
+        "checked": {
+          "transactions": 58,
+          "failing": 15,
+          "rejections": {
+            "no instruction data": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "unknown tag 2": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "cpi with two accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "more than 32 accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "cpi with a short amount": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "cpi of more than the balance": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 1 } }",
+            "cpi from an account that did not sign": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }",
+            "cpi to a read-only recipient": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }",
+            "cpi with another account in the system program's slot": "TransactionErrorInstructionError { index: 0, error: MissingAccount }",
+            "direct with three accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "direct with a short amount": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "direct of more than the balance": "TransactionErrorInstructionError { index: 0, error: ProgramFailedToComplete }",
+            "direct from an account the program does not own": "TransactionErrorInstructionError { index: 0, error: ExternalAccountLamportSpend }",
+            "direct to a read-only recipient": "TransactionErrorInstructionError { index: 0, error: ReadonlyLamportChange }"
+          },
+          "accepted": [
+            "cpi with extra data bytes",
+            "direct to itself",
+            "direct with extra data bytes"
+          ],
+          "errorsDiffer": {
+            "more than 32 accounts": {
+              "why": "TypeSOL refuses an instruction with more than 32 accounts (its default MAX_ACCOUNTS) with 5113 before the program runs; Pinocchio's slice pattern refuses it with NotEnoughAccountKeys.",
+              "likeForLike": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 5113 } }"
+            }
+          }
+        }
+      },
+      "create-token": {
+        "source": "tokens/create-token",
+        "cu": {
+          "create_token_mint": {
+            "typesolPort": 41110,
+            "pinocchio": 39076,
+            "typesolLikeForLike": 39102
+          }
+        },
+        "ownCu": {
+          "create_token_mint": {
+            "pinocchio": 4565,
+            "typesolLikeForLike": 4591
+          }
+        },
+        "binaryKb": {
+          "typesolPort": 15.9,
+          "pinocchio": 17.1,
+          "typesolLikeForLike": 12.4
+        },
+        "checked": {
+          "transactions": 17,
+          "failing": 11,
+          "rejections": {
+            "six accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "eight accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "more than 32 accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "no instruction data": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "a name cut short": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "no decimals": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "strings longer than the metadata buffer": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "a mint that did not sign": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }",
+            "a mint authority that did not sign": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }",
+            "a name longer than Metaplex allows": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 11 } }",
+            "an existing mint": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 0 } }"
+          },
+          "accepted": [
+            "strings that fill the metadata buffer, decimals 0, extra bytes"
+          ],
+          "errorsDiffer": {
+            "more than 32 accounts": {
+              "why": "TypeSOL refuses an instruction with more than 32 accounts (its default MAX_ACCOUNTS) with 5113 before the program runs; Pinocchio's slice pattern refuses it with NotEnoughAccountKeys.",
+              "likeForLike": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 5113 } }"
+            }
+          }
+        }
+      },
+      "transfer-tokens": {
+        "source": "tokens/transfer-tokens",
+        "cu": {
+          "mint_token": {
+            "typesolPort": 6489,
+            "pinocchio": 13179,
+            "typesolLikeForLike": 13534
+          },
+          "transfer_tokens": {
+            "typesolPort": 8390,
+            "pinocchio": 7259,
+            "typesolLikeForLike": 7619
+          },
+          "transfer_tokens (new account)": {
+            "typesolPort": 24715,
+            "pinocchio": 18447,
+            "typesolLikeForLike": 18807
+          }
+        },
+        "ownCu": {
+          "mint_token": {
+            "pinocchio": 2722,
+            "typesolLikeForLike": 3077
+          },
+          "transfer_tokens": {
+            "pinocchio": 2746,
+            "typesolLikeForLike": 3106
+          },
+          "transfer_tokens (new account)": {
+            "pinocchio": 2746,
+            "typesolLikeForLike": 3106
+          }
+        },
+        "binaryKb": {
+          "typesolPort": 28.9,
+          "pinocchio": 13.9,
+          "typesolLikeForLike": 14.9
+        },
+        "checked": {
+          "transactions": 68,
+          "failing": 18,
+          "rejections": {
+            "no instruction data": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "unknown tag 3": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "create with four accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "more than 32 accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "create without decimals": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "create a mint that did not sign": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }",
+            "create an existing mint": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 0 } }",
+            "mint with seven accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "mint with a short amount": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "mint signed by another wallet": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 4 } }",
+            "mint with an authority that did not sign": "TransactionErrorInstructionError { index: 0, error: PrivilegeEscalation }",
+            "transfer with eight accounts": "TransactionErrorInstructionError { index: 0, error: NotEnoughAccountKeys }",
+            "transfer with a short amount": "TransactionErrorInstructionError { index: 0, error: InvalidInstructionData }",
+            "transfer of more than the balance": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 1 } }",
+            "transfer signed by another wallet": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 4 } }",
+            "transfer to an account of another mint": "TransactionErrorInstructionError { index: 0, error: InvalidSeeds }"
+          },
+          "accepted": [
+            "create (extra data bytes)",
+            "mint (creates the account; extra data bytes)",
+            "transfer (creates the account)"
+          ],
+          "errorsDiffer": {
+            "more than 32 accounts": {
+              "why": "TypeSOL refuses an instruction with more than 32 accounts (its default MAX_ACCOUNTS) with 5113 before the program runs; Pinocchio's slice pattern refuses it with NotEnoughAccountKeys.",
+              "likeForLike": "TransactionErrorInstructionError { index: 0, error: InstructionErrorCustom { code: 5113 } }"
+            }
+          }
+        }
+      }
+    }
   }
 }
