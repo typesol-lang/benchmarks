@@ -12,12 +12,11 @@ import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { Ctx, type Example, IMPLS, type Impl, PORTS, canon } from "./official/lib.ts";
+import { Ctx, type Example, IMPLS, type Impl, PORTS, SOURCE, canon, officialCrates } from "./official/lib.ts";
 import { build, toolchain } from "./typesol.ts";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEPLOY = path.join(HERE, "official/deploy");
-export const SOURCE = "solana-developers/program-examples@de09019 (MIT)";
 
 // Not compared: basics/realloc and tokens/pda-mint-authority, whose native and Pinocchio versions do something else than
 // the Anchor version (see README).
@@ -131,7 +130,9 @@ const file = path.join(HERE, "results.json");
 if (process.env.OFFICIAL_DRY_RUN) process.exit(process.exitCode ?? 0);
 const report = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
 const keep = only.length ? (report.official?.programs ?? {}) : {};
-report.official = { source: SOURCE, toolchain: toolchain(), generated: new Date().toISOString(), programs: { ...keep, ...programs } };
+// The crate versions are those of the official programs' own lock files (officialCrates), not this repository's.
+const sources = await Promise.all(NAMES.map(async (n) => ((await import(pathToFileURL(path.join(HERE, `official/examples/${n}.ts`)).href)).default as Example).source));
+report.official = { source: SOURCE, toolchain: toolchain(officialCrates(sources)), generated: new Date().toISOString(), programs: { ...keep, ...programs } };
 // Keep the program order of NAMES.
 report.official.programs = Object.fromEntries(NAMES.filter((n) => n in report.official.programs).map((n) => [n, report.official.programs[n]]));
 writeFileSync(file, JSON.stringify(report, null, 2) + "\n");

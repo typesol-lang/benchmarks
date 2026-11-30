@@ -6,6 +6,21 @@ lists changes to the benchmarks themselves: programs, scenarios, methodology and
 
 ## Unreleased
 
+- Like-for-like set (`like-for-like.ts`, `official/like-for-like/`, results.json `likeForLike`, README "Like-for-like"):
+  for the 8 official examples where the TypeSOL port uses more compute units than Pinocchio, a TypeSOL program that
+  makes exactly the official Pinocchio program's checks and effects, run against the Pinocchio binary on the same
+  transactions (the scenario plus the refusals the Pinocchio source implements) and required to match it transaction
+  by transaction: outcome, error, log lines and account bytes. Measured with `@typesol/cli` 0.50.0, reported in its
+  own table; the existing rows are unchanged. With the same checks TypeSOL uses fewer compute units than Pinocchio on
+  4 of 14 instructions and 11 to 360 more on 10. cross-program-invocation is not covered (its lever logs the
+  instruction's bytes as text, which TypeSOL cannot do). The bench workflow runs it with the official examples.
+- Fixed: the official examples' `toolchain` recorded this repository's crate versions (Pinocchio 0.10.2, anchor-lang
+  1.0.2, solana-program 5.1.0: those of the `run.ts` programs) instead of the versions the official programs are built
+  with. `official.ts` now reads them from program-examples' own lock files: Pinocchio 0.11.2, anchor-lang 1.2.1,
+  solana-program 4.0.0 (cross-program-invocation: 4.1.0). `results.json` and `results/0.50.0.json` are corrected; no
+  measured number changed. The earlier `results/<version>.json` files are kept as committed and carry the old
+  `official.toolchain` crate versions; their official programs were built from the same program-examples commit, with
+  these versions.
 - Measured with `@typesol/cli` 0.50.0: `results.json` and `results/0.50.0.json`. Only the escrows moved, both down
   (whole-value copies now use the memory syscalls): `escrow` take 4,019 → 3,945 CU and refund 2,696 → 2,622 CU (binary
   still 21.5 KB); the official escrow `take_offer` 7,054 → 7,000 CU, `refund_offer` 4,271 → 4,217 CU, binary

@@ -11,7 +11,8 @@
   "scripts": {
     "setup": "bash scripts/setup.sh",
     "bench": "node run.ts",
-    "bench:official": "node official.ts"
+    "bench:official": "node official.ts",
+    "bench:like-for-like": "node like-for-like.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "1.2.1",
