@@ -21,6 +21,15 @@ lists changes to the benchmarks themselves: programs, scenarios, methodology and
   measured number changed. The earlier `results/<version>.json` files are kept as committed and carry the old
   `official.toolchain` crate versions; their official programs were built from the same program-examples commit, with
   these versions.
+- Measured with `@typesol/cli` 0.51.0: `results.json` and `results/0.51.0.json`. Only TypeSOL figures moved, compute
+  units all down: a key written into a log line costs about 460 fewer (`create_system_account` 4,074 → 3,614,
+  `set_favorites` 6,514 → 6,051, `create_token_mint` 41,110 → 40,646, `mint_token` 6,489 → 5,577, `transfer_tokens`
+  8,390 → 7,018 and 24,715 → 23,345 with a new account), and derivations skip the seed-limit check
+  (`increment_page_visits` 481 → 449, `close_user` 712 → 686; the official escrow `take_offer` 7,000 → 6,847 and
+  `refund_offer` 4,217 → 4,124; `counter` initialize, `vault` open and `escrow` make 4 to 5 fewer). Binaries of
+  programs that write keys into strings grew by the encoder's table (create-account 13.6 → 15.4 KB, favorites 23.3 →
+  24.9, create-token 15.9 → 17.7, transfer-tokens 28.9 → 30.6); the others are 0.1 to 0.3 KB smaller. The
+  like-for-like programs are unchanged but `close_user` (1,060 → 1,057); the README table carries the new port figures.
 - Measured with `@typesol/cli` 0.50.0: `results.json` and `results/0.50.0.json`. Only the escrows moved, both down
   (whole-value copies now use the memory syscalls): `escrow` take 4,019 → 3,945 CU and refund 2,696 → 2,622 CU (binary
   still 21.5 KB); the official escrow `take_offer` 7,054 → 7,000 CU, `refund_offer` 4,271 → 4,217 CU, binary

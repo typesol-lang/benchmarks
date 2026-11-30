@@ -162,23 +162,23 @@ Mean compute units per call, measured with the compiler of the rows above:
 | Program | Instruction | TypeSOL port (Anchor's checks) | Pinocchio | TypeSOL like-for-like |
 | --- | --- | ---: | ---: | ---: |
 | account-data | create_address_info (tx) | 2,153 | 1,418 | 1,570 |
-| close-account | create_user | 2,450 | 1,408 | 1,546 |
-| close-account | close_user | 712 | 3,659 | 1,060 |
-| favorites | set_favorites (create) | 6,514 | 3,021 | 1,956 |
-| pda-rent-payer | init_rent_vault | 1,929 | 2,968 | 1,862 |
-| pda-rent-payer | create_new_account | 2,124 | 1,780 | 606 |
-| program-derived-addresses | create_page_visits | 2,155 | 1,409 | 1,542 |
-| program-derived-addresses | increment_page_visits | 481 | 47 | 75 |
+| close-account | create_user | 2,446 | 1,408 | 1,546 |
+| close-account | close_user | 686 | 3,659 | 1,057 |
+| favorites | set_favorites (create) | 6,051 | 3,021 | 1,956 |
+| pda-rent-payer | init_rent_vault | 1,927 | 2,968 | 1,862 |
+| pda-rent-payer | create_new_account | 2,122 | 1,780 | 606 |
+| program-derived-addresses | create_page_visits | 2,151 | 1,409 | 1,542 |
+| program-derived-addresses | increment_page_visits | 449 | 47 | 75 |
 | transfer-sol | transfer_sol_with_cpi | 1,269 | 1,233 | 1,299 |
 | transfer-sol | transfer_sol_with_program | 104 | 67 | 78 |
-| create-token | create_token_mint | 41,110 | 39,076 | 39,102 |
-| transfer-tokens | mint_token | 6,489 | 13,179 | 13,534 |
-| transfer-tokens | transfer_tokens | 8,390 | 7,259 | 7,619 |
-| transfer-tokens | transfer_tokens (new account) | 24,715 | 18,447 | 18,807 |
+| create-token | create_token_mint | 40,646 | 39,076 | 39,102 |
+| transfer-tokens | mint_token | 5,577 | 13,179 | 13,534 |
+| transfer-tokens | transfer_tokens | 7,018 | 7,259 | 7,619 |
+| transfer-tokens | transfer_tokens (new account) | 23,345 | 18,447 | 18,807 |
 
-Binary sizes (KB), port / Pinocchio / like-for-like: account-data 11.1 / 12.7 / 6.8, close-account 14.4 / 15.0 / 8.4,
-favorites 23.3 / 23.6 / 7.8, pda-rent-payer 8.8 / 15.8 / 8.2, program-derived-addresses 10.6 / 12.9 / 7.2, transfer-sol
-4.7 / 12.5 / 3.8, create-token 15.9 / 17.1 / 12.4, transfer-tokens 28.9 / 13.9 / 14.9.
+Binary sizes (KB), port / Pinocchio / like-for-like: account-data 11.1 / 12.7 / 6.8, close-account 14.2 / 15.0 / 8.4,
+favorites 24.9 / 23.6 / 7.8, pda-rent-payer 8.8 / 15.8 / 8.2, program-derived-addresses 10.4 / 12.9 / 7.2, transfer-sol
+4.7 / 12.5 / 3.8, create-token 17.7 / 17.1 / 12.4, transfer-tokens 30.6 / 13.9 / 14.9.
 
 With the same checks TypeSOL uses fewer compute units than Pinocchio on 4 of these 14 instructions and more on 10:
 
