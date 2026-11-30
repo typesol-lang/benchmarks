@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-26T10:41:11.458Z",
+  "generated": "2026-11-30T05:12:17.672Z",
   "rounds": 20,
   "programs": {
     "counter": {
       "cu": {
         "initialize": {
-          "typesol": 1856,
+          "typesol": 1852,
           "anchor": 6573,
           "native": 4601,
           "pinocchio": 3186
@@ -18,7 +18,7 @@
         }
       },
       "binaryKb": {
-        "typesol": 11.1,
+        "typesol": 11,
         "anchor": 145.2,
         "native": 27.9,
         "pinocchio": 19.6
@@ -27,7 +27,7 @@
     "vault": {
       "cu": {
         "open": {
-          "typesol": 1875,
+          "typesol": 1871,
           "anchor": 6627,
           "native": 4613,
           "pinocchio": 3185
@@ -61,7 +61,7 @@
     "escrow": {
       "cu": {
         "make": {
-          "typesol": 3595,
+          "typesol": 3590,
           "anchor": 13304,
           "native": 9240,
           "pinocchio": 6179
@@ -80,7 +80,7 @@
         }
       },
       "binaryKb": {
-        "typesol": 21.5,
+        "typesol": 21.4,
         "anchor": 190.7,
         "native": 46.5,
         "pinocchio": 29.4
@@ -90,13 +90,13 @@
   "official": {
     "source": "solana-developers/program-examples@de09019 (MIT)",
     "toolchain": {
-      "typesol": "@typesol/cli@0.50.0",
-      "typesolCommit": "4299c2d687dd1a1701aa3b9f74fd6fb5b40805a3",
+      "typesol": "@typesol/cli@0.51.0",
+      "typesolCommit": "c1649b6f459398145bb333f05e861ff32dd2d37c",
       "typesolBuild": {
         "clang": "clang version 20.1.7-rust-dev (https://github.com/anza-xyz/llvm-project.git 78496716176191b2dfb728e5e38501812e7467db)",
         "sbpf": "v0",
         "profile": false,
-        "runtimeSha256": "d75db72662eefc64f835c8618a2d701f28ab1b09c7445e88ad215eda0baf24c0"
+        "runtimeSha256": "f46576f4f59df15c5f41a212ead145bd66409be77bb951684f7b265ae6350a92"
       },
       "anchorLang": "1.2.1",
       "pinocchio": "0.11.2",
@@ -105,7 +105,7 @@
       "cargoBuildSbf": "solana-cargo-build-sbf 3.1.10, platform-tools v1.52, rustc 1.89.0",
       "node": "v25.9.0"
     },
-    "generated": "2026-11-26T10:41:22.534Z",
+    "generated": "2026-11-30T05:12:27.098Z",
     "programs": {
       "account-data": {
         "source": "basics/account-data",
@@ -175,20 +175,20 @@
         "source": "basics/close-account",
         "cu": {
           "create_user": {
-            "typesol": 2450,
+            "typesol": 2446,
             "anchor": 8866,
             "native": 7574,
             "pinocchio": 1408
           },
           "close_user": {
-            "typesol": 712,
+            "typesol": 686,
             "anchor": 3795,
             "native": 4829,
             "pinocchio": 3659
           }
         },
         "binaryKb": {
-          "typesol": 14.4,
+          "typesol": 14.2,
           "anchor": 151.9,
           "native": 87.5,
           "pinocchio": 15
@@ -249,14 +249,14 @@
         "source": "basics/create-account",
         "cu": {
           "create_system_account": {
-            "typesol": 4074,
+            "typesol": 3614,
             "anchor": 7873,
             "native": 6782,
             "pinocchio": 4134
           }
         },
         "binaryKb": {
-          "typesol": 13.6,
+          "typesol": 15.4,
           "anchor": 127.3,
           "native": 81.5,
           "pinocchio": 12
@@ -307,14 +307,14 @@
         "source": "basics/favorites",
         "cu": {
           "set_favorites (create)": {
-            "typesol": 6514,
+            "typesol": 6051,
             "anchor": 16980,
             "native": 16130,
             "pinocchio": 3021
           }
         },
         "binaryKb": {
-          "typesol": 23.3,
+          "typesol": 24.9,
           "anchor": 160.2,
           "native": 101.4,
           "pinocchio": 23.6
@@ -353,13 +353,13 @@
         "source": "basics/pda-rent-payer",
         "cu": {
           "init_rent_vault": {
-            "typesol": 1929,
+            "typesol": 1927,
             "anchor": 6058,
             "native": 6757,
             "pinocchio": 2968
           },
           "create_new_account": {
-            "typesol": 2124,
+            "typesol": 2122,
             "anchor": 7178,
             "native": 4370,
             "pinocchio": 1780
@@ -411,20 +411,20 @@
         "source": "basics/program-derived-addresses",
         "cu": {
           "create_page_visits": {
-            "typesol": 2155,
+            "typesol": 2151,
             "anchor": 7836,
             "native": 3880,
             "pinocchio": 1409
           },
           "increment_page_visits": {
-            "typesol": 481,
+            "typesol": 449,
             "anchor": 3452,
             "native": 995,
             "pinocchio": 47
           }
         },
         "binaryKb": {
-          "typesol": 10.6,
+          "typesol": 10.4,
           "anchor": 141.9,
           "native": 71.8,
           "pinocchio": 12.9
@@ -491,14 +491,14 @@
         "source": "tokens/create-token",
         "cu": {
           "create_token_mint": {
-            "typesol": 41110,
+            "typesol": 40646,
             "anchor": 51089,
             "native": 50891,
             "pinocchio": 39076
           }
         },
         "binaryKb": {
-          "typesol": 15.9,
+          "typesol": 17.7,
           "anchor": 171,
           "native": 99,
           "pinocchio": 17.1
@@ -509,26 +509,26 @@
         "source": "tokens/escrow",
         "cu": {
           "make_offer": {
-            "typesol": 19683,
+            "typesol": 19627,
             "anchor": 35726,
             "native": 33206,
             "pinocchio": 20581
           },
           "take_offer": {
-            "typesol": 7000,
+            "typesol": 6847,
             "anchor": 29235,
             "native": 24995,
             "pinocchio": 21606
           },
           "refund_offer": {
-            "typesol": 4217,
+            "typesol": 4124,
             "anchor": 15326,
             "native": 12477,
             "pinocchio": 8137
           }
         },
         "binaryKb": {
-          "typesol": 32,
+          "typesol": 31.7,
           "anchor": 244.5,
           "native": 120.4,
           "pinocchio": 25.1
@@ -567,26 +567,26 @@
         "source": "tokens/transfer-tokens",
         "cu": {
           "mint_token": {
-            "typesol": 6489,
+            "typesol": 5577,
             "anchor": 18635,
             "native": 6876,
             "pinocchio": 13179
           },
           "transfer_tokens": {
-            "typesol": 8390,
+            "typesol": 7018,
             "anchor": 23526,
             "native": 13131,
             "pinocchio": 7259
           },
           "transfer_tokens (new account)": {
-            "typesol": 24715,
+            "typesol": 23345,
             "anchor": 46929,
             "native": 34511,
             "pinocchio": 18447
           }
         },
         "binaryKb": {
-          "typesol": 28.9,
+          "typesol": 30.6,
           "anchor": 238.3,
           "native": 117.7,
           "pinocchio": 13.9
@@ -678,13 +678,13 @@
     }
   },
   "toolchain": {
-    "typesol": "@typesol/cli@0.50.0",
-    "typesolCommit": "4299c2d687dd1a1701aa3b9f74fd6fb5b40805a3",
+    "typesol": "@typesol/cli@0.51.0",
+    "typesolCommit": "c1649b6f459398145bb333f05e861ff32dd2d37c",
     "typesolBuild": {
       "clang": "clang version 20.1.7-rust-dev (https://github.com/anza-xyz/llvm-project.git 78496716176191b2dfb728e5e38501812e7467db)",
       "sbpf": "v0",
       "profile": false,
-      "runtimeSha256": "d75db72662eefc64f835c8618a2d701f28ab1b09c7445e88ad215eda0baf24c0"
+      "runtimeSha256": "f46576f4f59df15c5f41a212ead145bd66409be77bb951684f7b265ae6350a92"
     },
     "anchorLang": "1.0.2",
     "pinocchio": "0.10.2",
@@ -696,13 +696,13 @@
   "likeForLike": {
     "source": "solana-developers/program-examples@de09019 (MIT)",
     "toolchain": {
-      "typesol": "@typesol/cli@0.50.0",
-      "typesolCommit": "4299c2d687dd1a1701aa3b9f74fd6fb5b40805a3",
+      "typesol": "@typesol/cli@0.51.0",
+      "typesolCommit": "c1649b6f459398145bb333f05e861ff32dd2d37c",
       "typesolBuild": {
         "clang": "clang version 20.1.7-rust-dev (https://github.com/anza-xyz/llvm-project.git 78496716176191b2dfb728e5e38501812e7467db)",
         "sbpf": "v0",
         "profile": false,
-        "runtimeSha256": "d75db72662eefc64f835c8618a2d701f28ab1b09c7445e88ad215eda0baf24c0"
+        "runtimeSha256": "f46576f4f59df15c5f41a212ead145bd66409be77bb951684f7b265ae6350a92"
       },
       "anchorLang": null,
       "pinocchio": "0.11.2",
@@ -711,7 +711,7 @@
       "cargoBuildSbf": "solana-cargo-build-sbf 3.1.10, platform-tools v1.52, rustc 1.89.0",
       "node": "v25.9.0"
     },
-    "generated": "2026-11-29T07:54:54.188Z",
+    "generated": "2026-11-30T05:12:29.776Z",
     "notCovered": {
       "cross-program-invocation": "The Pinocchio lever's switch_power checks that the instruction's name bytes are UTF-8 and logs them inside a sentence (`{name} is pulling the power switch!`); TypeSOL cannot turn run-time bytes into log text, so the same log line cannot be written."
     },
@@ -767,14 +767,14 @@
         "source": "basics/close-account",
         "cu": {
           "create_user": {
-            "typesolPort": 2450,
+            "typesolPort": 2446,
             "pinocchio": 1408,
             "typesolLikeForLike": 1546
           },
           "close_user": {
-            "typesolPort": 712,
+            "typesolPort": 686,
             "pinocchio": 3659,
-            "typesolLikeForLike": 1060
+            "typesolLikeForLike": 1057
           }
         },
         "ownCu": {
@@ -784,11 +784,11 @@
           },
           "close_user": {
             "pinocchio": 3659,
-            "typesolLikeForLike": 1060
+            "typesolLikeForLike": 1057
           }
         },
         "binaryKb": {
-          "typesolPort": 14.4,
+          "typesolPort": 14.2,
           "pinocchio": 15,
           "typesolLikeForLike": 8.4
         },
@@ -831,7 +831,7 @@
         "source": "basics/favorites",
         "cu": {
           "set_favorites (create)": {
-            "typesolPort": 6514,
+            "typesolPort": 6051,
             "pinocchio": 3021,
             "typesolLikeForLike": 1956
           }
@@ -844,7 +844,7 @@
         },
         "notes": "Only create_pda (instruction 1, the compared set_favorites) is ported: get_pda (instruction 2) logs the account's strings, which TypeSOL cannot turn into log text, and this program refuses it with InvalidInstructionData.",
         "binaryKb": {
-          "typesolPort": 23.3,
+          "typesolPort": 24.9,
           "pinocchio": 23.6,
           "typesolLikeForLike": 7.8
         },
@@ -880,12 +880,12 @@
         "source": "basics/pda-rent-payer",
         "cu": {
           "init_rent_vault": {
-            "typesolPort": 1929,
+            "typesolPort": 1927,
             "pinocchio": 2968,
             "typesolLikeForLike": 1862
           },
           "create_new_account": {
-            "typesolPort": 2124,
+            "typesolPort": 2122,
             "pinocchio": 1780,
             "typesolLikeForLike": 606
           }
@@ -944,12 +944,12 @@
         "source": "basics/program-derived-addresses",
         "cu": {
           "create_page_visits": {
-            "typesolPort": 2155,
+            "typesolPort": 2151,
             "pinocchio": 1409,
             "typesolLikeForLike": 1542
           },
           "increment_page_visits": {
-            "typesolPort": 481,
+            "typesolPort": 449,
             "pinocchio": 47,
             "typesolLikeForLike": 75
           }
@@ -965,7 +965,7 @@
           }
         },
         "binaryKb": {
-          "typesolPort": 10.6,
+          "typesolPort": 10.4,
           "pinocchio": 12.9,
           "typesolLikeForLike": 7.2
         },
@@ -1068,7 +1068,7 @@
         "source": "tokens/create-token",
         "cu": {
           "create_token_mint": {
-            "typesolPort": 41110,
+            "typesolPort": 40646,
             "pinocchio": 39076,
             "typesolLikeForLike": 39102
           }
@@ -1080,7 +1080,7 @@
           }
         },
         "binaryKb": {
-          "typesolPort": 15.9,
+          "typesolPort": 17.7,
           "pinocchio": 17.1,
           "typesolLikeForLike": 12.4
         },
@@ -1115,17 +1115,17 @@
         "source": "tokens/transfer-tokens",
         "cu": {
           "mint_token": {
-            "typesolPort": 6489,
+            "typesolPort": 5577,
             "pinocchio": 13179,
             "typesolLikeForLike": 13534
           },
           "transfer_tokens": {
-            "typesolPort": 8390,
+            "typesolPort": 7018,
             "pinocchio": 7259,
             "typesolLikeForLike": 7619
           },
           "transfer_tokens (new account)": {
-            "typesolPort": 24715,
+            "typesolPort": 23345,
             "pinocchio": 18447,
             "typesolLikeForLike": 18807
           }
@@ -1145,7 +1145,7 @@
           }
         },
         "binaryKb": {
-          "typesolPort": 28.9,
+          "typesolPort": 30.6,
           "pinocchio": 13.9,
           "typesolLikeForLike": 14.9
         },
